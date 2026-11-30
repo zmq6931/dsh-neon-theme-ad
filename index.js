@@ -144,6 +144,16 @@ const ANIME_SERIES = {
   eva: { label: '新世纪福音战士', tags: ['neon_genesis_evangelion'] },
   violet: { label: '紫罗兰永恒花园', tags: ['violet_evergarden'] },
   gintama: { label: '银魂', tags: ['gintama'] },
+  cyberformula: {
+    label: '高智能方程式赛车',
+    tags: [
+      'future_gpx_cyber_formula',
+      'future_gpx_cyber_formula_double_one',
+      'future_gpx_cyber_formula_zero',
+      'future_gpx_cyber_formula_saga',
+      'future_gpx_cyber_formula_sin',
+    ],
+  },
   slayers: {
     label: '秀逗魔导士',
     tags: ['slayers', 'slayers_try', 'slayers_next', 'slayers_revolution', 'slayers_evolution-r'],

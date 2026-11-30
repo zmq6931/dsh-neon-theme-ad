@@ -179,6 +179,7 @@ window.__ModuleLoader__.load({
         animeViolet: '紫罗兰永恒花园',
         animeGintama: '银魂',
         animeSlayers: '秀逗魔导士',
+        animeCyberFormula: '高智能方程式赛车',
         wallGroupCute: '可爱日常',
         animeBocchi: '孤独摇滚',
         animeKon: '轻音少女',
@@ -351,6 +352,7 @@ window.__ModuleLoader__.load({
         animeViolet: 'Violet Evergarden',
         animeGintama: 'Gintama',
         animeSlayers: 'Slayers',
+        animeCyberFormula: 'Future GPX Cyber Formula',
         wallGroupCute: 'Cute & cozy',
         animeBocchi: 'Bocchi the Rock!',
         animeKon: 'K-On!',
@@ -2081,7 +2083,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               h(
                 'span',
                 { className: 'dshneon-foot__actions' },
-                h('span', { className: 'dshneon-foot__ver' }, 'v0.23.9'),
+                h('span', { className: 'dshneon-foot__ver' }, 'v0.24.0'),
                 h(
                   'button',
                   {
@@ -2242,6 +2244,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
       { id: 'animeclip:violet', kind: 'video', group: 'anime', key: 'animeViolet' },
       { id: 'animeclip:gintama', kind: 'video', group: 'anime', key: 'animeGintama' },
       { id: 'animeclip:slayers', kind: 'video', group: 'anime', key: 'animeSlayers' },
+      { id: 'animeclip:cyberformula', kind: 'video', group: 'anime', key: 'animeCyberFormula' },
       { id: 'animeclip:bocchi', kind: 'video', group: 'cute', key: 'animeBocchi' },
       { id: 'animeclip:kon', kind: 'video', group: 'cute', key: 'animeKon' },
       { id: 'animeclip:nichijou', kind: 'video', group: 'cute', key: 'animeNichijou' },
