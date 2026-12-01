@@ -144,6 +144,19 @@ const ANIME_SERIES = {
   eva: { label: '新世纪福音战士', tags: ['neon_genesis_evangelion'] },
   violet: { label: '紫罗兰永恒花园', tags: ['violet_evergarden'] },
   gintama: { label: '银魂', tags: ['gintama'] },
+  troopers: {
+    label: '魔神坛斗士',
+    tags: [
+      'legendary_armor_samurai_troopers',
+      'yoroi_shin_den_samurai_troopers',
+      'yoroiden_samurai_troopers_kikoutei_densetsu',
+      'yoroiden_samurai_troopers_message',
+    ],
+  },
+  hokuto: {
+    label: '北斗神拳',
+    tags: ['hokuto_no_ken', 'hokuto_no_ken_series', 'hokuto_no_ken_movie_(1986)'],
+  },
   cyberformula: {
     label: '高智能方程式赛车',
     tags: [

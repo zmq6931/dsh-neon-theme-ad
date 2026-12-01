@@ -180,6 +180,8 @@ window.__ModuleLoader__.load({
         animeGintama: '银魂',
         animeSlayers: '秀逗魔导士',
         animeCyberFormula: '高智能方程式赛车',
+        animeTroopers: '魔神坛斗士',
+        animeHokuto: '北斗神拳',
         wallGroupCute: '可爱日常',
         animeBocchi: '孤独摇滚',
         animeKon: '轻音少女',
@@ -353,6 +355,8 @@ window.__ModuleLoader__.load({
         animeGintama: 'Gintama',
         animeSlayers: 'Slayers',
         animeCyberFormula: 'Future GPX Cyber Formula',
+        animeTroopers: 'Ronin Warriors',
+        animeHokuto: 'Fist of the North Star',
         wallGroupCute: 'Cute & cozy',
         animeBocchi: 'Bocchi the Rock!',
         animeKon: 'K-On!',
@@ -2083,7 +2087,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               h(
                 'span',
                 { className: 'dshneon-foot__actions' },
-                h('span', { className: 'dshneon-foot__ver' }, 'v0.24.0'),
+                h('span', { className: 'dshneon-foot__ver' }, 'v0.24.1'),
                 h(
                   'button',
                   {
@@ -2245,6 +2249,8 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
       { id: 'animeclip:gintama', kind: 'video', group: 'anime', key: 'animeGintama' },
       { id: 'animeclip:slayers', kind: 'video', group: 'anime', key: 'animeSlayers' },
       { id: 'animeclip:cyberformula', kind: 'video', group: 'anime', key: 'animeCyberFormula' },
+      { id: 'animeclip:troopers', kind: 'video', group: 'anime', key: 'animeTroopers' },
+      { id: 'animeclip:hokuto', kind: 'video', group: 'anime', key: 'animeHokuto' },
       { id: 'animeclip:bocchi', kind: 'video', group: 'cute', key: 'animeBocchi' },
       { id: 'animeclip:kon', kind: 'video', group: 'cute', key: 'animeKon' },
       { id: 'animeclip:nichijou', kind: 'video', group: 'cute', key: 'animeNichijou' },
