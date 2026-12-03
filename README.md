@@ -114,6 +114,7 @@ dsh plugin --profile <你的 profile> add github:zmq6931/dsh-neon-theme-ad
 - **播放优化**：视频请求走 HTTP Range（206）——已缓存的从本地切片秒开，未缓存的直接把 Range 透传到源站，不等整段下载完就能开播；播放列表会**预加载下一条**，切片段不再卡顿；6 秒无进展会自动重载一次，切回窗口时自动续播。
 - 图片与视频都经本机代理取回并落盘缓存（`$DSH_HOME/neon-theme-cache`），第二次用同一张图/同一个视频是本地读取。
 - 有壁纸时会自动把主界面（含 Windows 下整窗底衬）的不透明度压到很低，所以壁纸不会再被一层暗色盖住；「主界面不透明度」滑块仍可继续微调。
+- 联网方式自动判断：默认直连；直连不通且本机 `127.0.0.1:7890` 有可用代理时自动改走代理（也可写 `$DSH_HOME/neon-theme-proxy.txt` 强制指定）
 - 代理只允许白名单域名（wallhaven / bing / picsum / unsplash / mixkit），只接受 GET/HEAD，单张上限 24MB，不做任意转发。
 
 ### 边框与光效

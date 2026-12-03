@@ -225,7 +225,65 @@ function extFor(contentType) {
 }
 
 const PROXY_FILE = join(HOME_DIR, 'neon-theme-proxy.txt')
+const AUTO_PROXY = 'http://127.0.0.1:7890'
+const CANARY_URL = 'https://wallhaven.cc/api/v1/search?q=test&purity=100&page=1'
 let proxyCache = { at: 0, value: '' }
+let autoProxy = ''
+let autoCheckedAt = 0
+
+async function directCanary() {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 4000)
+  try {
+    const response = await fetch(CANARY_URL, { signal: controller.signal })
+    return response.ok
+  } catch (error) {
+    return false
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function proxyCanary(proxy) {
+  try {
+    const target = new URL(CANARY_URL)
+    const response = await proxyRequest(target, { timeoutMs: 5000 }, proxy)
+    response.resume()
+    return response.statusCode === 200
+  } catch (error) {
+    return false
+  }
+}
+
+/**
+ * Pick direct or the local VPN proxy by itself: when a proxy file exists it
+ * wins, otherwise direct is preferred and the well-known local proxy port is
+ * only used when it actually answers.
+ */
+async function detectProxy() {
+  autoCheckedAt = Date.now()
+  let configured = ''
+  try {
+    configured = readFileSync(PROXY_FILE, 'utf8').trim()
+  } catch (error) {
+    configured = ''
+  }
+  if (configured) {
+    autoProxy = ''
+    return
+  }
+  if (await directCanary()) {
+    autoProxy = ''
+    return
+  }
+  autoProxy = (await proxyCanary(AUTO_PROXY)) ? AUTO_PROXY : ''
+}
+
+detectProxy().catch(() => undefined)
+const autoProxyTimer = setInterval(() => {
+  detectProxy().catch(() => undefined)
+}, 5 * 60 * 1000)
+if (typeof autoProxyTimer.unref === 'function') autoProxyTimer.unref()
 
 function proxyUrl() {
   if (Date.now() - proxyCache.at < 15000) return proxyCache.value
@@ -243,13 +301,14 @@ function proxyUrl() {
       value = ''
     }
   }
+  if (!value) value = autoProxy
   proxyCache = { at: Date.now(), value }
   return value
 }
 
-function proxyRequest(target, init) {
+function proxyRequest(target, init, proxyAddr) {
   return new Promise((resolve, reject) => {
-    const proxy = new URL(proxyUrl())
+    const proxy = new URL(proxyAddr || proxyUrl())
     const isHttps = target.protocol === 'https:'
     const port = target.port || (isHttps ? 443 : 80)
     const method = (init && init.method) || 'GET'
