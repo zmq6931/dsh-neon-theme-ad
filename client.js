@@ -179,6 +179,7 @@ window.__ModuleLoader__.load({
         animeGintama: '银魂',
         animeSlayers: '秀逗魔导士',
         animeCyberFormula: '高智能方程式赛车',
+        animeShinChan: '蜡笔小新',
         animeTroopers: '魔神坛斗士',
         animeHokuto: '北斗神拳',
         wallGroupCute: '可爱日常',
@@ -353,6 +354,7 @@ window.__ModuleLoader__.load({
         animeGintama: 'Gintama',
         animeSlayers: 'Slayers',
         animeCyberFormula: 'Future GPX Cyber Formula',
+        animeShinChan: 'Crayon Shin-chan',
         animeTroopers: 'Ronin Warriors',
         animeHokuto: 'Fist of the North Star',
         wallGroupCute: 'Cute & cozy',
@@ -450,6 +452,14 @@ window.__ModuleLoader__.load({
         }
         return baseText[key] || key
       }
+    }
+
+    // Display names: prefer the Chinese name whenever one exists, whatever the
+    // UI language is; fall back to the translated name when there is none.
+    function displayName(key, tr) {
+      const zh = TEXT.zh[key]
+      if (typeof zh === 'string' && /[\u3400-\u9fff]/.test(zh)) return zh
+      return tr(key)
     }
 
     // Panel visibility is UI state: shared by the header button, the settings
@@ -1359,19 +1369,20 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
       const animeMatches = (source) => {
         const query = animeQuery.trim().toLowerCase()
         if (!query) return true
-        return tr(source.key).toLowerCase().includes(query) || source.id.toLowerCase().includes(query)
+        const names = displayName(source.key, tr) + ' ' + tr(source.key)
+        return names.toLowerCase().includes(query) || source.id.toLowerCase().includes(query)
       }
       const animeChips = WALL_SOURCES.filter(
         (source) => source.kind === 'video' && (source.group === 'anime' || source.group === 'cute' || source.group === 'mature'),
       )
       const animeCollator = new Intl.Collator(
-        /[\u4e00-\u9fff]/.test(tr('wallGroupAnime')) ? 'zh-Hans-CN' : 'en',
+        /[\u3400-\u9fff]/.test(displayName('wallGroupAnime', tr)) ? 'zh-Hans-CN' : 'en',
         { numeric: true, sensitivity: 'base' },
       )
       const animeOrder = animeChips.slice().sort((left, right) => {
         if (left.id === 'animeclip:top') return -1
         if (right.id === 'animeclip:top') return 1
-        return animeCollator.compare(tr(left.key), tr(right.key))
+        return animeCollator.compare(displayName(left.key, tr), displayName(right.key, tr))
       })
 
       const chip = (source) =>
@@ -1384,7 +1395,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
             'aria-pressed': state.source === source.id ? 'true' : 'false',
             onClick: () => loadWalls(source.id, 1, false),
           },
-          tr(source.key),
+          displayName(source.key, tr),
         )
 
       return h(
@@ -1415,7 +1426,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               'aria-pressed': kind === 'image' ? 'true' : 'false',
               onClick: () => loadWalls('featured', 1, false),
             },
-            tr('wallTabImage'),
+            displayName('wallTabImage', tr),
           ),
           h(
             'button',
@@ -1425,7 +1436,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               'aria-pressed': kind === 'video' ? 'true' : 'false',
               onClick: () => loadWalls('dynamic', 1, false),
             },
-            tr('wallTabVideo'),
+            displayName('wallTabVideo', tr),
           ),
         ),
         kind === 'image'
@@ -1453,13 +1464,13 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               h(
                 'div',
                 { className: 'dshneon-wallbar' },
-                h('span', { className: 'dshneon-wallgroup-label' }, tr('wallGroupClips')),
+                h('span', { className: 'dshneon-wallgroup-label' }, displayName('wallGroupClips', tr)),
                 clipChips.map(chip),
               ),
               h(
                 'div',
                 { className: 'dshneon-wallbar dshneon-wallbar--stack' },
-                h('span', { className: 'dshneon-wallgroup-label' }, tr('wallGroupAnime')),
+                h('span', { className: 'dshneon-wallgroup-label' }, displayName('wallGroupAnime', tr)),
                 h('input', {
                   type: 'search',
                   className: 'dshneon-custominput dshneon-animesearch',
@@ -1472,7 +1483,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
                   'select',
                   {
                     className: 'dshneon-select dshneon-wallselect',
-                    'aria-label': tr('wallGroupAnime'),
+                    'aria-label': displayName('wallGroupAnime', tr),
                     value: animeChips.some((source) => source.id === state.source)
                       ? state.source
                       : 'animeclip:top',
@@ -1480,24 +1491,24 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
                   },
                   h(
                     'optgroup',
-                    { label: tr('wallGroupAnime') },
+                    { label: displayName('wallGroupAnime', tr) },
                     animeOrder
-                      .filter((source) => source.group !== 'cute' && animeMatches(source))
-                      .map((source) => h('option', { key: source.id, value: source.id }, tr(source.key))),
+                      .filter((source) => source.group === 'anime' && animeMatches(source))
+                      .map((source) => h('option', { key: source.id, value: source.id }, displayName(source.key, tr))),
                   ),
                   h(
                     'optgroup',
-                    { label: tr('wallGroupCute') },
+                    { label: displayName('wallGroupCute', tr) },
                     animeOrder
                       .filter((source) => source.group === 'cute' && animeMatches(source))
-                      .map((source) => h('option', { key: source.id, value: source.id }, tr(source.key))),
+                      .map((source) => h('option', { key: source.id, value: source.id }, displayName(source.key, tr))),
                   ),
                   h(
                     'optgroup',
-                    { label: tr('wallGroupMature') },
+                    { label: displayName('wallGroupMature', tr) },
                     animeOrder
                       .filter((source) => source.group === 'mature' && animeMatches(source))
-                      .map((source) => h('option', { key: source.id, value: source.id }, tr(source.key))),
+                      .map((source) => h('option', { key: source.id, value: source.id }, displayName(source.key, tr))),
                   ),
                 ),
               ),
@@ -2085,7 +2096,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               h(
                 'span',
                 { className: 'dshneon-foot__actions' },
-                h('span', { className: 'dshneon-foot__ver' }, 'v0.24.3'),
+                h('span', { className: 'dshneon-foot__ver' }, 'v0.25.0'),
                 h(
                   'button',
                   {
@@ -2246,6 +2257,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
       { id: 'animeclip:gintama', kind: 'video', group: 'anime', key: 'animeGintama' },
       { id: 'animeclip:slayers', kind: 'video', group: 'anime', key: 'animeSlayers' },
       { id: 'animeclip:cyberformula', kind: 'video', group: 'anime', key: 'animeCyberFormula' },
+      { id: 'animeclip:shinchan', kind: 'video', group: 'anime', key: 'animeShinChan' },
       { id: 'animeclip:troopers', kind: 'video', group: 'anime', key: 'animeTroopers' },
       { id: 'animeclip:hokuto', kind: 'video', group: 'anime', key: 'animeHokuto' },
       { id: 'animeclip:bocchi', kind: 'video', group: 'cute', key: 'animeBocchi' },

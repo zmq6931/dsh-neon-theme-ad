@@ -156,6 +156,7 @@ const ANIME_SERIES = {
     label: '北斗神拳',
     tags: ['hokuto_no_ken', 'hokuto_no_ken_series', 'hokuto_no_ken_movie_(1986)'],
   },
+  shinchan: { label: '蜡笔小新', tags: ['crayon_shinchan'] },
   cyberformula: {
     label: '高智能方程式赛车',
     tags: [
