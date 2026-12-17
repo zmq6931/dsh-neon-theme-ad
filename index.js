@@ -157,6 +157,7 @@ const ANIME_SERIES = {
     tags: ['hokuto_no_ken', 'hokuto_no_ken_series', 'hokuto_no_ken_movie_(1986)'],
   },
   shinchan: { label: '蜡笔小新', tags: ['crayon_shinchan'] },
+  reborn: { label: '家庭教师REBORN!', tags: ['katekyo_hitman_reborn'] },
   cyberformula: {
     label: '高智能方程式赛车',
     tags: [

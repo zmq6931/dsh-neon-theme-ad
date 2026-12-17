@@ -180,6 +180,7 @@ window.__ModuleLoader__.load({
         animeSlayers: '秀逗魔导士',
         animeCyberFormula: '高智能方程式赛车',
         animeShinChan: '蜡笔小新',
+        animeReborn: '家庭教师REBORN!',
         animeTroopers: '魔神坛斗士',
         animeHokuto: '北斗神拳',
         wallGroupCute: '可爱日常',
@@ -355,6 +356,7 @@ window.__ModuleLoader__.load({
         animeSlayers: 'Slayers',
         animeCyberFormula: 'Future GPX Cyber Formula',
         animeShinChan: 'Crayon Shin-chan',
+        animeReborn: 'Katekyo Hitman Reborn!',
         animeTroopers: 'Ronin Warriors',
         animeHokuto: 'Fist of the North Star',
         wallGroupCute: 'Cute & cozy',
@@ -2096,7 +2098,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               h(
                 'span',
                 { className: 'dshneon-foot__actions' },
-                h('span', { className: 'dshneon-foot__ver' }, 'v0.25.0'),
+                h('span', { className: 'dshneon-foot__ver' }, 'v0.25.1'),
                 h(
                   'button',
                   {
@@ -2258,6 +2260,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
       { id: 'animeclip:slayers', kind: 'video', group: 'anime', key: 'animeSlayers' },
       { id: 'animeclip:cyberformula', kind: 'video', group: 'anime', key: 'animeCyberFormula' },
       { id: 'animeclip:shinchan', kind: 'video', group: 'anime', key: 'animeShinChan' },
+      { id: 'animeclip:reborn', kind: 'video', group: 'anime', key: 'animeReborn' },
       { id: 'animeclip:troopers', kind: 'video', group: 'anime', key: 'animeTroopers' },
       { id: 'animeclip:hokuto', kind: 'video', group: 'anime', key: 'animeHokuto' },
       { id: 'animeclip:bocchi', kind: 'video', group: 'cute', key: 'animeBocchi' },

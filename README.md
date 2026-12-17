@@ -97,6 +97,7 @@ dsh plugin --profile <你的 profile> add github:zmq6931/dsh-neon-theme-ad
 | 成熟 · 御姐（下拉框第三组） | 攻壳机动队 / 黑礁 / 赛博朋克：边缘行者 / 斩服少女 / 斩·赤红之瞳 / Fate 系列 / 碧蓝航线 / 蔚蓝档案 / 舰队Collection |
 | 魔神坛斗士 | 合并铠甲 / 外传 / 讯息 等四个标签，约 71 条 |
 | 北斗神拳 | 合并 TV / 剧场版（1986），约 38 条 |
+| 家庭教师REBORN! | `katekyo_hitman_reborn`，约 97 条 |
 | 蜡笔小新 | `crayon_shinchan`，约 80 条 |
 | 高智能方程式赛车 | 合并 TV / Double One / ZERO / SAGA / SIN 五个标签，约 220 条 |
 | 秀逗魔导士 | 合并 TV / NEXT / TRY / REVOLUTION / EVOLUTION-R 五个标签，约 130 条 |
