@@ -168,7 +168,6 @@ window.__ModuleLoader__.load({
         animeAoT: '进击的巨人',
         animeChainsaw: '电锯人',
         animeFrieren: '葬送的芙莉莲',
-        animeMHA: '我的英雄学院',
         animeHaikyuu: '排球少年',
         animeKuroko: '黑子的篮球',
         animeBlueLock: '蓝色监狱',
@@ -343,7 +342,6 @@ window.__ModuleLoader__.load({
         animeAoT: 'Attack on Titan',
         animeChainsaw: 'Chainsaw Man',
         animeFrieren: 'Frieren',
-        animeMHA: 'My Hero Academia',
         animeHaikyuu: 'Haikyu!!',
         animeKuroko: "Kuroko's Basketball",
         animeBlueLock: 'Blue Lock',
@@ -2087,7 +2085,7 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
               h(
                 'span',
                 { className: 'dshneon-foot__actions' },
-                h('span', { className: 'dshneon-foot__ver' }, 'v0.24.2'),
+                h('span', { className: 'dshneon-foot__ver' }, 'v0.24.3'),
                 h(
                   'button',
                   {
@@ -2237,7 +2235,6 @@ html[data-dsh-neon-frame="off"] [data-composer-seat]::after{content:none}
       { id: 'animeclip:bleach', kind: 'video', group: 'anime', key: 'animeBleach' },
       { id: 'animeclip:chainsaw', kind: 'video', group: 'anime', key: 'animeChainsaw' },
       { id: 'animeclip:frieren', kind: 'video', group: 'anime', key: 'animeFrieren' },
-      { id: 'animeclip:mha', kind: 'video', group: 'anime', key: 'animeMHA' },
       { id: 'animeclip:haikyuu', kind: 'video', group: 'anime', key: 'animeHaikyuu' },
       { id: 'animeclip:kuroko', kind: 'video', group: 'anime', key: 'animeKuroko' },
       { id: 'animeclip:bluelock', kind: 'video', group: 'anime', key: 'animeBlueLock' },
