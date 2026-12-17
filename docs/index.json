@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "0.25.0",
-          "publishTimestamp": 1797495317,
+          "version": "0.25.1",
+          "publishTimestamp": 1797495419,
           "source": {
             "type": "git",
             "url": "https://github.com/zmq6931/dsh-neon-theme-ad",
-            "commit": "b55b2392ef70d41dece369c51f6a6a5602f9a046"
+            "commit": "223b6e62e639ba021df5df74c539bc310be1e45e"
           }
         }
       ]
